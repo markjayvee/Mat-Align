@@ -68,7 +68,6 @@ class MainActivity : ComponentActivity() {
         setContentView(root)
 
         content.addView(text("Brother 12x12 Align", 25f, true, Color.rgb(15,23,42)))
-        content.addView(text("Native Android photo alignment", 14f, false, Color.DKGRAY))
         content.addView(gap(14))
         content.addView(text("ORIGINAL PHOTO", 15f, true, Color.rgb(30,41,59)))
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -97,10 +96,10 @@ class MainActivity : ComponentActivity() {
         content.addView(editor, LinearLayout.LayoutParams(-1, dp(330)))
         content.addView(gap(8))
         pointButtons = listOf("Top Left", "Top Right", "Bottom Right", "Bottom Left").mapIndexed { i, name ->
-            button(name) { if (i < points.size) { selected = i; refreshEditor() } }
+            button(name) { if (i < points.size) { selected = i; refreshEditor() } }.apply { textSize = 16f }
         }
         val tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        pointButtons.forEach { tabs.addView(it, LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(3) }) }
+        pointButtons.forEach { tabs.addView(it, LinearLayout.LayoutParams(0, dp(92), 1f).apply { rightMargin = dp(3) }) }
         content.addView(tabs)
         content.addView(text("Movement amount", 13f, true, Color.DKGRAY))
         val steps = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
