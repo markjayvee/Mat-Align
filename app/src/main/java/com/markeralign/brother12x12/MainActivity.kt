@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.ContentValues
 import android.content.Intent
 import android.graphics.*
+import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
@@ -132,8 +133,9 @@ class MainActivity : ComponentActivity() {
     private fun launchCamera() {
         val dir = File(cacheDir, "camera").apply { mkdirs() }
         val file = File(dir, "capture_${System.currentTimeMillis()}.jpg")
-        cameraUri = FileProvider.getUriForFile(this, "$packageName.provider", file)
-        takePhoto.launch(cameraUri)
+        val uri = FileProvider.getUriForFile(this, "$packageName.provider", file)
+        cameraUri = uri
+        takePhoto.launch(uri)
     }
 
     private fun loadUri(uri: Uri) {
@@ -261,7 +263,7 @@ class MainActivity : ComponentActivity() {
             if(selected in points.indices && points.size==4) {
                 val pt=points[selected]; val zoom=8f; val halfW=width/(2f*scale*zoom);val halfH=height/(2f*scale*zoom)
                 val sx=(pt.x-halfW).coerceIn(0f,(bmp.width-2*halfW).coerceAtLeast(0f)); val sy=(pt.y-halfH).coerceIn(0f,(bmp.height-2*halfH).coerceAtLeast(0f))
-                val srcRect=Rect((sx).toInt(),sy.toInt(),(sx+2*halfW).toInt().coerceAtMost(bmp.width),(sy+2*halfH).toInt().coerceAtMost(bmp.height))
+                val srcRect=android.graphics.Rect(sx.toInt(),sy.toInt(),(sx+2*halfW).toInt().coerceAtMost(bmp.width),(sy+2*halfH).toInt().coerceAtMost(bmp.height))
                 canvas.drawBitmap(bmp,srcRect,displayRect,p)
                 val x=displayRect.centerX();val y=displayRect.centerY(); drawCross(canvas,x,y,selected)
                 p.color=Color.WHITE;p.textSize=dp(12).toFloat();canvas.drawText("ZOOM 8× · ${cornerName(selected)}",dp(10).toFloat(),dp(22).toFloat(),p)
